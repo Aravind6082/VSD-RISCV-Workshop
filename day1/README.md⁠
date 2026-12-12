@@ -1,0 +1,185 @@
+# Day 1 – Introduction to RISC-V and GCC Compilation
+
+## Overview
+
+Day 1 focuses on understanding the RISC-V Instruction Set Architecture (ISA), C programming, native GCC compilation, RISC-V cross-compilation and processor simulation using Spike.
+
+## Topics Covered
+
+- Introduction to RISC-V architecture
+- Instruction Set Architecture (ISA)
+- Basic Linux commands
+- C programming and compilation
+- Native GCC and RISC-V GCC
+- RISC-V assembly instructions
+- Object dump and disassembly
+- Compiler optimization
+- Spike simulation and debugging
+- Signed and unsigned integer ranges
+
+## Tools Used
+
+| Tool | Purpose |
+|---|---|
+| GitHub Codespaces | Development environment |
+| GCC | Native C compilation |
+| RISC-V GCC | RISC-V cross-compilation |
+| Spike | RISC-V instruction set simulation |
+| Vim | Source code editing |
+| Objdump | Disassembly and instruction analysis |
+
+## Task 1: Sum of Natural Numbers
+
+A C program was used to calculate the sum of natural numbers up to a specified value.
+
+### Native GCC Compilation
+
+```bash
+gcc sum1ton.c -o sum1ton_gcc
+./sum1ton_gcc
+```
+
+### RISC-V Compilation
+
+```bash
+riscv64-unknown-elf-gcc -o sum1ton_riscv sum1ton.c
+```
+
+### Spike Simulation
+
+```bash
+spike pk sum1ton_riscv
+```
+
+## Task 2: RISC-V Object Dump
+
+Object dump is used to convert compiled machine instructions into readable assembly instructions.
+
+```bash
+riscv64-unknown-elf-objdump -d sum1ton_riscv
+```
+
+## Task 3: Compiler Optimization
+
+Compiler optimization improves the efficiency of generated machine instructions.
+
+```bash
+riscv64-unknown-elf-gcc -O1 -o sum1ton_riscv sum1ton.c
+```
+
+The generated assembly instructions can be examined to understand the effect of optimization.
+
+
+## Task 4: Calculation of Number of RISC-V Instructions
+
+The number of instructions in a function can be calculated using the instruction addresses obtained from the RISC-V object dump.
+
+### Step 1: Generate the Object Dump
+
+```bash
+riscv64-unknown-elf-objdump -d sum1ton_riscv
+```
+
+### Step 2: Locate the Main Function
+
+Search for the main function in the disassembled output and note the address of the first and last instructions.
+
+### Step 3: Calculate the Number of Instructions
+
+For a sequence containing only 32-bit RISC-V instructions, each instruction occupies 4 bytes.
+
+**Formula:**
+
+Number of instructions = ((Last instruction address - First instruction address) / 4) + 1
+
+### Example Calculation
+
+Consider the following RISC-V disassembly:
+
+| Address | Instruction |
+|---|---|
+| 21174 | add a5,a0,a5 |
+| 21178 | lbu a0,0(a5) |
+| 2117c | subw a0,a4,a0 |
+| 21180 | ret |
+
+- Starting address = 0x21174
+- Ending address = 0x21180
+- Address difference = 0xC = 12 bytes
+- Instruction size = 4 bytes
+
+Number of instructions = (12 / 4) + 1
+
+**Total number of instructions = 4**
+
+### Comparison of Compiler Optimization
+
+Compile the C program using different optimization levels:
+
+```bash
+riscv64-unknown-elf-gcc -O1 -o sum1ton_O1 sum1ton.c
+riscv64-unknown-elf-gcc -Ofast -o sum1ton_Ofast sum1ton.c
+```
+
+Generate the corresponding object dumps:
+
+```bash
+riscv64-unknown-elf-objdump -d sum1ton_O1
+riscv64-unknown-elf-objdump -d sum1ton_Ofast
+```
+
+Compare the number of instructions generated in the main function for both optimization levels.
+
+
+## Task 5: Spike Debugging
+
+Spike interactive debug mode helps examine processor registers and instruction execution.
+
+```bash
+spike -d pk sum1ton_riscv
+```
+
+## Task 6: Signed and Unsigned Integer Ranges
+
+Experiments were performed to understand the minimum and maximum values represented by integer data types.
+
+For 64-bit integer types:
+
+| Data Type | Minimum | Maximum |
+|---|---:|---:|
+| Signed long long | -9223372036854775808 | 9223372036854775807 |
+| Unsigned long long | 0 | 18446744073709551615 |
+
+The experiments also demonstrated the importance of correct data types, type casting and integer overflow.
+
+The standard limits.h header provides reliable integer limit constants.
+
+## Source Code
+
+- sum1ton.c
+- unsignedHighest.c
+- signedHighest.c
+
+## Screenshots
+
+The Screenshots folder contains practical evidence of:
+
+- C program implementation
+- GCC compilation and execution
+- RISC-V cross-compilation
+- Assembly disassembly
+- Spike simulation
+- Register debugging
+- Signed and unsigned integer experiments
+
+## Learning Outcomes
+
+- Understood the fundamentals of RISC-V architecture.
+- Learned native and cross-compilation procedures.
+- Executed RISC-V programs using Spike.
+- Examined machine instructions using objdump.
+- Understood integer representation and data type limitations.
+
+## Conclusion
+
+Day 1 provided practical exposure to the RISC-V software toolchain and helped establish a foundation for understanding processor instructions, compilation, simulation and debugging.
