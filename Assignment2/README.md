@@ -9,6 +9,8 @@
 
 | Parameter | Details |
 |---|---|
+| Name | Ch.Aravind Reddy |
+| Student ID | 25EG504E06 |
 | Numerical Student ID | 2550406 |
 | Selected five-digit ID | 50406 |
 | Institution | Anurag University |
