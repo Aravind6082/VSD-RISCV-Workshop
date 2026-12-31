@@ -1,4 +1,4 @@
-# Experiment 11: 3D Distance Calculator
+## 3D Distance Calculator
 
 [Back to Day 3](../README.md)
 
