@@ -1,4 +1,4 @@
-# Experiment 8: Cycle Calculator
+#  Cycle Calculator
 
 [Back to Day 3](../README.md)
 
