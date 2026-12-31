@@ -1,4 +1,4 @@
-# Experiment 9: Cycle Calculator with Validity
+#  Cycle Calculator with Validity
 
 [Back to Day 3](../README.md)
 
