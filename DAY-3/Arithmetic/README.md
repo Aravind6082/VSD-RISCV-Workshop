@@ -1,4 +1,4 @@
-# Experiment 1: Arithmetic Operations
+# Arithmetic Operations
 
 [Back to Day 3](../README.md)
 
