@@ -1,4 +1,4 @@
-# Experiment 6: Counter
+#  Counter
 
 [Back to Day 3](../README.md)
 
