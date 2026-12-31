@@ -1,4 +1,4 @@
-# Experiment 10: Calculator with Single-Value Memory
+#  Calculator with Single-Value Memory
 
 [Back to Day 3](../README.md)
 
