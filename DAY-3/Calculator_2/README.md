@@ -1,4 +1,4 @@
-# Experiment 5: Calculator 2
+#  Calculator 2
 
 [Back to Day 3](../README.md)
 
