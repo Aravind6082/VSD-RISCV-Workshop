@@ -1,4 +1,4 @@
-# Experiment 7: Counter and Calculator
+#  Counter and Calculator
 
 [Back to Day 3](../README.md)
 
