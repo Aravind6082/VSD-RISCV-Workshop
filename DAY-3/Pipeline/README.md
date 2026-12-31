@@ -1,4 +1,4 @@
-# Experiment 2: Pipelining
+#  Pipelining
 
 [Back to Day 3](../README.md)
 
