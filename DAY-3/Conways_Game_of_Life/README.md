@@ -1,4 +1,4 @@
-# Experiment 12: Conway’s Game of Life
+#  Conway’s Game of Life
 
 [Back to Day 3](../README.md)
 
