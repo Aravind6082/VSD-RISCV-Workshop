@@ -1,4 +1,4 @@
-# Experiment 3: Multiplexer (MUX)
+#  Multiplexer (MUX)
 
 [Back to Day 3](../README.md)
 
